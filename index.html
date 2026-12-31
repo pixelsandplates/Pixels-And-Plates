@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#0b0b12;--card:#171722;--muted:#a6a6b8;--pink:#ed39c5;--blue:#4e8cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#2a1240 0,transparent 35%),var(--bg);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:22px 18px 14px;max-width:900px;margin:auto}h1{margin:0;font-size:25px;letter-spacing:1px}h1 span{color:#e84acb}.tag{color:var(--muted);margin-top:5px}
-main{max-width:900px;margin:auto;padding:0 16px 38px}.hero{position:relative;border-radius:20px;overflow:hidden;height:245px;background:#222}.hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}.hero div{position:absolute;inset:auto 18px 18px}.hero h2{margin:0 0 5px;font-size:26px}.hero p{margin:0;color:#eee}
+main{max-width:900px;margin:auto;padding:0 16px 38px}.brand{max-width:900px;margin:auto;padding:14px 16px}.brand img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;border-radius:16px}.hero{display:none}.lightbox{display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.96);align-items:center;justify-content:center;padding:54px 12px 24px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lightbox button{position:absolute;width:auto;background:#242432;border:1px solid #555;padding:10px 15px}.lightbox .close{top:12px;right:12px;font-size:22px}.lightbox .prev{left:12px;top:50%;transform:translateY(-50%)}.lightbox .next{right:12px;top:50%;transform:translateY(-50%)}.gallery img,.card img{cursor:zoom-in}
 .section{margin-top:24px}.section h2{font-size:19px;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid #303041;border-radius:16px;overflow:hidden}.card img{width:100%;height:130px;object-fit:cover}.pad{padding:13px}.card h3{margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.price{color:#79e6b1;font-weight:700;margin-top:8px}
 button,select,input{font:inherit}button{border:0;border-radius:12px;background:linear-gradient(100deg,var(--pink),#7654ff);color:#fff;padding:12px 16px;font-weight:700;cursor:pointer;width:100%}
 .booking{background:var(--card);border:1px solid #303041;border-radius:18px;padding:16px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{background:#29293a;width:50%}.tabs button.active{background:linear-gradient(100deg,var(--pink),#7654ff)}
@@ -19,9 +19,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 @media(min-width:650px){.hero{height:340px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:180px}.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
-<header><h1>PIXELS <span>AND</span> PLATES</h1><div class="tag">Your gaming zone • Play. Compete. Win.</div></header>
+<header class="brand"><img src="pixels-and-plates-banner.png" alt="Pixels and Plates logo"></header>
 <main>
-<section class="hero"><img src="shop-front.webp" alt="Pixels and Plates shop front"><div><h2>Level up your game.</h2><p>Book your gaming session at Pixels and Plates.</p></div></section>
+<section class="section"><h2>Level up your game.</h2><div class="muted">Book your gaming session at Pixels and Plates.</div></section>
 <section class="section"><h2>Choose your console</h2><div class="cards">
 <article class="card"><img src="gaming-area.jpeg" alt="Gaming area"><div class="pad"><h3>PS5 Gaming</h3><div class="muted">5 screens available</div><div class="price">Starting at ₹100 / hour</div></div></article>
 <article class="card"><img src="ps2-station.jpeg" alt="PS2 gaming station"><div class="pad"><h3>PS2 Gaming</h3><div class="muted">1 screen available</div><div class="price">Starting at ₹50 / hour</div></div></article>
@@ -42,12 +42,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 </div></section>
 <footer>PIXELS AND PLATES • Game on!</footer>
 </main>
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Photo viewer">
+<button class="close" type="button" onclick="closePhoto()" aria-label="Close">✕</button>
+<button class="prev" type="button" onclick="movePhoto(-1)" aria-label="Previous photo">‹</button>
+<img id="lightboxImage" src="" alt="Full-screen shop photo">
+<button class="next" type="button" onclick="movePhoto(1)" aria-label="Next photo">›</button>
+</div>
 <script>
 let consoleType='PS5';
 const rates={PS5:{1:100,2:150,3:200,4:250},PS2:{1:50,2:50,3:80,4:100}};
 function setConsole(type){consoleType=type;document.getElementById('ps5tab').classList.toggle('active',type==='PS5');document.getElementById('ps2tab').classList.toggle('active',type==='PS2');let s=document.getElementById('screen');s.innerHTML='';let count=type==='PS5'?5:1;for(let i=1;i<=count;i++){let o=document.createElement('option');o.value=type+' '+i;o.textContent=type+' Screen '+i;s.appendChild(o)}updateTotal()}
 function updateTotal(){let p=+document.getElementById('players').value,d=+document.getElementById('duration').value;document.getElementById('total').textContent='Total: ₹'+(rates[consoleType][p]*d)}
 function book(){let date=document.getElementById('date').value,time=document.getElementById('time').value;if(!date||!time){alert('Please select booking date and start time.');return}let booking={console:consoleType,screen:document.getElementById('screen').value,players:+document.getElementById('players').value,duration:+document.getElementById('duration').value,date,time,total:rates[consoleType][+document.getElementById('players').value]*+document.getElementById('duration').value};let all=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');all.push(booking);localStorage.setItem('pp_demo_bookings',JSON.stringify(all));alert('Demo booking saved on this device. Total: ₹'+booking.total)}
+ 
+const photoItems=[...document.querySelectorAll('.gallery img, .card img')];
+let photoIndex=0;
+function openPhoto(index){photoIndex=index;document.getElementById('lightboxImage').src=photoItems[photoIndex].src;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function closePhoto(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
+function movePhoto(step){photoIndex=(photoIndex+step+photoItems.length)%photoItems.length;document.getElementById('lightboxImage').src=photoItems[photoIndex].src}
+photoItems.forEach((img,i)=>img.addEventListener('click',()=>openPhoto(i)));
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closePhoto()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1)});
+
 document.getElementById('date').min=new Date().toISOString().slice(0,10);setConsole('PS5');
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script></body></html>
