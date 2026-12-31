@@ -4,8 +4,8 @@
 :root{--bg:#0d0b13;--panel:#191522;--panel2:#211a2c;--pink:#f044c8;--pink2:#ff82df;--white:#fff;--muted:#bcb4c7;--line:#352a40}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#3a1740 0,transparent 34%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
 header{width:100%;max-width:900px;margin:0 auto;padding:12px 18px 13px;background:transparent;text-align:center}
-header img{display:block;width:100%;max-width:680px;height:82px;margin:0 auto;object-fit:contain;object-position:center center;background:transparent;border-radius:0}
-.brand-tagline{margin-top:5px;color:var(--muted);font-size:11px;letter-spacing:.35px;text-align:center;line-height:1.35}
+header img{display:block;width:100%;max-width:680px;height:82px;margin:0 auto;object-fit:contain;object-position:center center;background:transparent;border:0;box-shadow:none;filter:none;border-radius:0}
+.brand-tagline{margin-top:7px;color:#fff;font-size:12px;font-weight:850;font-style:italic;letter-spacing:.65px;text-align:center;line-height:1.35;text-transform:uppercase}
 main{max-width:900px;margin:auto;padding:7px 14px 24px}.page{display:none}.page.active{display:block}
 .heading{font-size:19px;line-height:1.25;margin:9px 0 4px}.sub{color:var(--muted);font-size:12px;line-height:1.4;margin-bottom:12px}
 .hero{display:none}.welcome-copy{margin:9px 0 12px}.welcome-copy h2{font-size:17px;line-height:1.25;margin:0 0 3px}.welcome-copy p{font-size:12px;color:var(--muted);margin:0}
@@ -20,13 +20,13 @@ nav{position:fixed;z-index:100;bottom:0;left:0;right:0;background:rgba(20,15,27,
 footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 @media(min-width:650px){header img{height:62px}.hero{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:125px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery img{height:145px}}
 </style></head><body>
-<header><img src="pixels-and-plates-banner.png" alt="Pixels and Plates logo"><div class="brand-tagline">book your screen from home</div></header>
+<header><img src="pixels-and-plates-banner.png" alt="Pixels and Plates logo"><div class="brand-tagline">BOOK A SCREEN FROM HOME</div></header>
 <main>
 <section id="home" class="page active">
 <div class="row welcome-copy"><div><h2>Play. Compete. Win.</h2><p>Your favourite place to play with friends.</p></div><span class="pill">PS5 • PS2</span></div>
 <div class="grid">
-<div class="card"><img src="ps5-console-4k.jpg" alt="PS5 gaming station" onclick="showPage('booking');setConsole('PS5')"><div class="pad"><h3>PS5 Gaming</h3><div class="muted">5 screens available</div><div class="price">From ₹100/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS5')">Book PS5</button></div></div>
-<div class="card"><img src="ps2-console-4k.jpg" alt="PS2 gaming station" onclick="showPage('booking');setConsole('PS2')"><div class="pad"><h3>PS2 Gaming</h3><div class="muted">1 screen available</div><div class="price">From ₹50/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS2')">Book PS2</button></div></div>
+<div class="card"><img src="ps5-console-4k.jpg" alt="PS5 gaming station" onclick="showPage('booking');setConsole('PS5')"><div class="pad"><h3>PS5 Gaming</h3><div class="muted">5 screens available</div><div class="price">From ₹100/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS5')">BOOK A PS5</button></div></div>
+<div class="card"><img src="ps2-console-4k.jpg" alt="PS2 gaming station" onclick="showPage('booking');setConsole('PS2')"><div class="pad"><h3>PS2 Gaming</h3><div class="muted">1 screen available</div><div class="price">From ₹50/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS2')">BOOK A PS2</button></div></div>
 </div>
 <div class="section"><div class="row"><h2>Inside our gaming zone</h2><button class="btn secondary" onclick="showPage('gallery')">View gallery</button></div><div class="gallery"><img src="reception.jpeg" onclick="openPhoto(this)" alt="Reception"><img src="lounge-sofa.jpeg" onclick="openPhoto(this)" alt="Lounge"><img src="gaming-area.jpeg" onclick="openPhoto(this)" alt="Gaming area"></div></div>
 <div class="section panel"><div class="row"><div><h2 style="margin:0">How was your visit?</h2><div class="muted">Share a rating with us.</div></div><button class="btn" onclick="showPage('reviews')">Rate us</button></div></div>
