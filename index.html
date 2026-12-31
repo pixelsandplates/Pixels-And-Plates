@@ -3,15 +3,13 @@
 <style>
 :root{--bg:#0d0b13;--panel:#191522;--panel2:#211a2c;--pink:#f044c8;--pink2:#ff82df;--white:#fff;--muted:#bcb4c7;--line:#352a40}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#3a1740 0,transparent 34%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
-header{max-width:900px;margin:auto;padding:5px 14px 3px}
-header img{display:block;width:100%;height:66px;object-fit:contain;border-radius:10px}
+header{width:100%;max-width:900px;margin:auto;padding:0}
+header img{display:block;width:100%;height:52px;object-fit:cover;object-position:center;border-radius:0}
 main{max-width:900px;margin:auto;padding:7px 14px 24px}.page{display:none}.page.active{display:block}
 .heading{font-size:19px;line-height:1.25;margin:9px 0 4px}.sub{color:var(--muted);font-size:12px;line-height:1.4;margin-bottom:12px}
-.hero{height:125px;border-radius:14px;overflow:hidden;position:relative;margin:5px 0 12px}
-.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.hero div{display:none}.welcome-copy{margin:0 0 13px}.welcome-copy h2{font-size:18px;line-height:1.25;margin:0 0 3px}.welcome-copy p{font-size:12px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.card img{width:100%;height:92px;object-fit:cover;display:block;cursor:zoom-in}.pad{padding:9px}.card h3{margin:0 0 4px;font-size:14px}.muted{color:var(--muted);font-size:12px}.price{color:#ff9be5;font-weight:750;margin-top:7px}
-.btn{border:0;border-radius:12px;background:linear-gradient(100deg,var(--pink),#a54bff);color:white;font-weight:750;padding:12px 15px;cursor:pointer}.btn.full{width:100%}.btn.secondary{background:#33243b;border:1px solid #65446c}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section{margin-top:16px}.section h2{font-size:16px;margin:0 0 9px}
+.hero{display:none}.welcome-copy{margin:9px 0 12px}.welcome-copy h2{font-size:17px;line-height:1.25;margin:0 0 3px}.welcome-copy p{font-size:12px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.card img{width:100%;height:92px;object-fit:cover;display:block;cursor:zoom-in}.pad{padding:9px}.card h3{margin:0 0 4px;font-size:14px}.muted{color:var(--muted);font-size:12px}.price{color:#ff9be5;font-weight:700;font-size:12px;margin-top:5px}
+.btn{border:0;border-radius:9px;background:linear-gradient(100deg,var(--pink),#a54bff);color:white;font-weight:700;font-size:12px;padding:8px 10px;cursor:pointer}.btn.full{width:100%;padding:8px 9px;font-size:12px}.btn.secondary{background:#33243b;border:1px solid #65446c}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section{margin-top:16px}.section h2{font-size:16px;margin:0 0 9px}
 .bookingbox,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs .chosen{background:linear-gradient(100deg,var(--pink),#a54bff)}
 label{display:block;color:#ded5e5;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;background:#100d18;border:1px solid #4a3b53;color:white;padding:11px;border-radius:10px;font:inherit}.total{font-size:23px;color:#ff9be5;font-weight:800;margin:16px 0}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery img{width:100%;height:105px;object-fit:cover;border-radius:10px;cursor:zoom-in}
@@ -19,16 +17,15 @@ nav{position:fixed;z-index:100;bottom:0;left:0;right:0;background:rgba(20,15,27,
 .lightbox{display:none;position:fixed;z-index:9999;inset:0;background:#050408f5;align-items:center;justify-content:center;padding:55px 12px 25px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lightbox button{position:absolute;width:auto;background:#302238;border:1px solid #76527d;color:white;border-radius:12px;padding:9px 15px}.close{right:12px;top:12px}.prev{left:12px;top:50%}.next{right:12px;top:50%}
 .review{padding:13px 0;border-bottom:1px solid var(--line)}.stars{color:#ff8bdf;letter-spacing:2px;font-size:18px}.pill{display:inline-block;background:#38213d;color:#ffc4f0;padding:5px 9px;border-radius:20px;font-size:11px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
-@media(min-width:650px){header img{height:82px}.hero{height:190px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:125px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery img{height:145px}}
+@media(min-width:650px){header img{height:62px}.hero{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:125px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery img{height:145px}}
 </style></head><body>
 <header><img src="pixels-and-plates-banner.png" alt="Pixels and Plates logo"></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><img src="shop-front.webp" alt="Pixels and Plates gaming zone exterior"></div>
 <div class="row welcome-copy"><div><h2>Play. Compete. Win.</h2><p>Your favourite place to play with friends.</p></div><span class="pill">PS5 • PS2</span></div>
 <div class="grid">
-<div class="card"><img src="gaming-area.jpeg" alt="PS5 gaming area" onclick="showPage('booking');setConsole('PS5')"><div class="pad"><h3>PS5 Gaming</h3><div class="muted">5 screens available</div><div class="price">From ₹100/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS5')">Book PS5</button></div></div>
-<div class="card"><img src="ps2-station.jpeg" alt="PS2 setup" onclick="showPage('booking');setConsole('PS2')"><div class="pad"><h3>PS2 Gaming</h3><div class="muted">1 screen available</div><div class="price">From ₹50/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS2')">Book PS2</button></div></div>
+<div class="card"><img src="ps5-station.jpeg" alt="PS5 gaming station" onclick="showPage('booking');setConsole('PS5')"><div class="pad"><h3>PS5 Gaming</h3><div class="muted">5 screens available</div><div class="price">From ₹100/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS5')">Book PS5</button></div></div>
+<div class="card"><img src="ps2-station.jpeg" alt="PS2 gaming station" onclick="showPage('booking');setConsole('PS2')"><div class="pad"><h3>PS2 Gaming</h3><div class="muted">1 screen available</div><div class="price">From ₹50/hour</div><button class="btn full" onclick="showPage('booking');setConsole('PS2')">Book PS2</button></div></div>
 </div>
 <div class="section"><div class="row"><h2>Inside our gaming zone</h2><button class="btn secondary" onclick="showPage('gallery')">View gallery</button></div><div class="gallery"><img src="reception.jpeg" onclick="openPhoto(this)" alt="Reception"><img src="lounge-sofa.jpeg" onclick="openPhoto(this)" alt="Lounge"><img src="ps5-station.jpeg" onclick="openPhoto(this)" alt="Gaming station"></div></div>
 <div class="section panel"><div class="row"><div><h2 style="margin:0">How was your visit?</h2><div class="muted">Share a rating with us.</div></div><button class="btn" onclick="showPage('reviews')">Rate us</button></div></div>
