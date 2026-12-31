@@ -1,70 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d19">
-<meta name="description" content="Book PS5 and PS2 gaming sessions at Pixels and Plates.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Pixels and Plates</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10101a"><meta name="description" content="Book your gaming session at Pixels and Plates.">
+<link rel="manifest" href="manifest.webmanifest"><title>Pixels and Plates | Gaming Zone</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b13;--panel:#191923;--line:#343344;--purple:#9a62ed;--muted:#aaa7bb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,-apple-system,sans-serif}
-header{padding:24px 18px;background:radial-gradient(at 90% 0%,#6632a5,transparent 55%),#171323}
-.brand{color:#d1b1ff;font-size:12px;letter-spacing:3px;font-weight:900}h1{font-size:27px;line-height:1.1;margin:13px 0 6px}.muted{color:var(--muted);font-size:12px}
-main{max-width:650px;margin:auto;padding:16px 16px 90px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-h2{font-size:20px;margin:5px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-label{display:block;font-size:12px;color:#c4c0d0;margin:13px 0 6px}
-input,select{width:100%;background:#101019;color:white;border:1px solid #454354;border-radius:9px;padding:12px;font-size:15px}
-button{cursor:pointer}.primary{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#8743e8,#5750dc);color:white;padding:14px;font-weight:800;margin-top:14px}
-.screen{border:1px solid #444254;background:#11111b;color:white;padding:13px 7px;border-radius:10px;text-align:center;font-size:12px}
-.screen.selected{border:2px solid #b47cff;background:#30203e}
-.price{font-size:30px;font-weight:900;color:#c6a0ff}.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #353442;font-size:13px}
-.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#14141e;border-top:1px solid #333;padding:8px;z-index:2}
-.tabs button{background:none;border:0;color:#aaa;padding:8px 2px;font-size:12px}.tabs button.active{color:#c69bff}
-.view{display:none}.view.active{display:block}.good{background:#163322;border:1px solid #36794b;color:#a7efbd;padding:12px;border-radius:10px;font-size:13px}.bad{background:#351c25;color:#ffbac5;padding:12px;border-radius:10px;font-size:13px}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0b0b12;--card:#171722;--muted:#a6a6b8;--pink:#ed39c5;--blue:#4e8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#2a1240 0,transparent 35%),var(--bg);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;max-width:900px;margin:auto}h1{margin:0;font-size:25px;letter-spacing:1px}h1 span{color:#e84acb}.tag{color:var(--muted);margin-top:5px}
+main{max-width:900px;margin:auto;padding:0 16px 38px}.hero{position:relative;border-radius:20px;overflow:hidden;height:245px;background:#222}.hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}.hero div{position:absolute;inset:auto 18px 18px}.hero h2{margin:0 0 5px;font-size:26px}.hero p{margin:0;color:#eee}
+.section{margin-top:24px}.section h2{font-size:19px;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid #303041;border-radius:16px;overflow:hidden}.card img{width:100%;height:130px;object-fit:cover}.pad{padding:13px}.card h3{margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.price{color:#79e6b1;font-weight:700;margin-top:8px}
+button,select,input{font:inherit}button{border:0;border-radius:12px;background:linear-gradient(100deg,var(--pink),#7654ff);color:#fff;padding:12px 16px;font-weight:700;cursor:pointer;width:100%}
+.booking{background:var(--card);border:1px solid #303041;border-radius:18px;padding:16px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{background:#29293a;width:50%}.tabs button.active{background:linear-gradient(100deg,var(--pink),#7654ff)}
+label{display:block;margin:12px 0 6px;color:#d8d8e4;font-size:13px}select,input{width:100%;background:#10101a;color:white;border:1px solid #39394c;border-radius:10px;padding:11px}
+.total{font-size:22px;font-weight:800;margin:15px 0;color:#7ce9b6}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery img{width:100%;height:135px;object-fit:cover;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(min-width:650px){.hero{height:340px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:180px}.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
 <body>
-<header><div class="brand">🎮 PIXELS AND PLATES</div><h1>LEVEL UP YOUR GAME.</h1><div class="muted">PS5 · PS2 · Your gaming destination</div><div style="margin-top:12px;color:#d6baff;font-size:12px">5 PS5 SCREENS + 1 PS2 SCREEN</div></header>
+<header><h1>PIXELS <span>AND</span> PLATES</h1><div class="tag">Your gaming zone • Play. Compete. Win.</div></header>
 <main>
-<section id="home" class="view active">
- <div class="panel" style="background:linear-gradient(120deg,#302044,#191a2c)"><div class="muted">WELCOME GAMER!</div><h2>Your next match starts here.</h2><p class="muted">Choose your screen, players and gaming duration.</p><button class="primary" onclick="show('book')">BOOK YOUR GAMING →</button></div>
- <h2>Hourly pricing</h2><div class="panel" id="prices"></div>
- <h2>Gaming screens</h2><div class="grid"><div class="panel">🎮 <b>5 PS5 Screens</b><div class="muted">Next-gen gaming</div></div><div class="panel">🕹️ <b>1 PS2 Screen</b><div class="muted">Classic gaming</div></div></div>
-</section>
-<section id="book" class="view">
- <h2>Book a session</h2><div class="panel">
- <label>Mobile number</label><input id="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
- <label>Gaming date</label><input id="date" type="date">
- <label>Start time</label><select id="time"><option value="10:00">10:00 AM</option><option value="11:00">11:00 AM</option><option value="12:00">12:00 PM</option><option value="13:00">1:00 PM</option><option value="14:00">2:00 PM</option><option value="15:00">3:00 PM</option><option value="16:00">4:00 PM</option><option value="17:00">5:00 PM</option><option value="18:00">6:00 PM</option><option value="19:00">7:00 PM</option><option value="20:00">8:00 PM</option><option value="21:00">9:00 PM</option></select>
- <label>Gaming system</label><select id="type" onchange="renderScreens()"><option>PS5</option><option>PS2</option></select>
- <label>Select screen</label><div class="grid" id="screens"></div>
- <label>Number of players</label><select id="players" onchange="price()"><option value="1">1 Player – ₹100/hour</option><option value="2">2 Players – ₹150/hour</option><option value="3">3 Players – ₹200/hour</option><option value="4">4 Players – ₹250/hour</option></select>
- <label>Gaming duration</label><select id="duration" onchange="price()"><option value="1">1 Hour</option><option value="2">2 Hours</option><option value="3">3 Hours</option><option value="4">4 Hours</option></select>
- <div style="border-top:1px solid #393747;margin-top:17px;padding-top:14px"><div class="muted">TOTAL SESSION PRICE</div><div class="price" id="total">₹100</div><div class="muted" id="breakdown">1 player × 1 hour</div></div>
- <label>Payment preference</label><select id="payment"><option>Pay at gaming zone</option><option>Online payment (coming soon)</option></select>
- <button class="primary" onclick="confirmBooking()">CONFIRM BOOKING →</button><div id="message" style="margin-top:12px"></div>
- </div>
-</section>
-<section id="orders" class="view"><h2>My bookings</h2><div id="orderlist" class="muted">No bookings yet.</div></section>
+<section class="hero"><img src="shop-front.webp" alt="Pixels and Plates shop front"><div><h2>Level up your game.</h2><p>Book your gaming session at Pixels and Plates.</p></div></section>
+<section class="section"><h2>Choose your console</h2><div class="cards">
+<article class="card"><img src="gaming-area.jpeg" alt="Gaming area"><div class="pad"><h3>PS5 Gaming</h3><div class="muted">5 screens available</div><div class="price">Starting at ₹100 / hour</div></div></article>
+<article class="card"><img src="ps2-station.jpeg" alt="PS2 gaming station"><div class="pad"><h3>PS2 Gaming</h3><div class="muted">1 screen available</div><div class="price">Starting at ₹50 / hour</div></div></article>
+</div></section>
+<section class="section" id="booking"><h2>Book a session</h2><div class="booking">
+<div class="tabs"><button type="button" id="ps5tab" class="active" onclick="setConsole('PS5')">PS5</button><button type="button" id="ps2tab" onclick="setConsole('PS2')">PS2</button></div>
+<label for="screen">Select screen</label><select id="screen"></select>
+<label for="players">Number of players</label><select id="players" onchange="updateTotal()"><option value="1">1 Player</option><option value="2">2 Players</option><option value="3">3 Players</option><option value="4">4 Players</option></select>
+<label for="duration">Duration</label><select id="duration" onchange="updateTotal()"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select>
+<label for="date">Booking date</label><input id="date" type="date">
+<label for="time">Start time</label><input id="time" type="time">
+<div class="total" id="total">Total: ₹100</div>
+<button type="button" onclick="book()">Continue booking (demo)</button>
+<p class="notice">Demo only: this starter app saves bookings on this device. It does not yet confirm live availability, send OTP, accept payments or sync bookings between customers and admin.</p>
+</div></section>
+<section class="section"><h2>Inside Pixels and Plates</h2><div class="gallery">
+<img src="reception.jpeg" alt="Reception counter"><img src="lounge-sofa.jpeg" alt="Gaming lounge sofa"><img src="lounge-wide.jpeg" alt="Gaming lounge"><img src="ps2-station.jpeg" alt="PS2 setup"><img src="ps5-station.jpeg" alt="Gaming station"><img src="gaming-detail.jpeg" alt="Gaming setup"><img src="shop-front.webp" alt="Shop exterior"><img src="gaming-area.jpeg" alt="Gaming area">
+</div></section>
+<footer>PIXELS AND PLATES • Game on!</footer>
 </main>
-<nav class="tabs"><button class="active" onclick="show('home',this)">⌂ Home</button><button onclick="show('book',this)">＋ Book</button><button onclick="show('orders',this)">▤ My bookings</button></nav>
 <script>
-const rates={1:100,2:150,3:200,4:250};let bookings=JSON.parse(localStorage.getItem('pp_bookings')||'[]'),selected='PS5 01';
-const $=id=>document.getElementById(id),now=new Date(),today=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
-$('date').min=today();$('date').value=today();
-$('prices').innerHTML=Object.entries(rates).map(([p,v])=>`<div class="row"><span>${p} Player${p>1?'s':''}</span><b>₹${v}/hour</b></div>`).join('');
-function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else document.querySelectorAll('.tabs button')[id==='home'?0:id==='book'?1:2].classList.add('active');if(id==='orders')renderOrders()}
-function renderScreens(){let type=$('type').value,n=type==='PS5'?5:1;selected=type+' 01';$('screens').innerHTML=Array.from({length:n},(_,i)=>{let name=type+' '+String(i+1).padStart(2,'0');return `<button type="button" class="screen ${name===selected?'selected':''}" data-name="${name}" onclick="selectScreen(this)">${name}<br><small>Screen ${i+1}</small></button>`}).join('')}
-function selectScreen(el){selected=el.dataset.name;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('selected',x===el))}
-function price(){let p=+$('players').value,d=+$('duration').value;$('total').textContent='₹'+rates[p]*d;$('breakdown').textContent=p+' player(s) × '+d+' hour(s) · ₹'+rates[p]+'/hour'}
-function mins(t){let a=t.split(':').map(Number);return a[0]*60+a[1]}
-function free(screen,date,time,duration){let a=mins(time),b=a+duration*60;return !bookings.some(x=>x.screen===screen&&x.date===date&&x.status==='Confirmed'&&a<mins(x.time)+x.duration*60&&b>mins(x.time))}
-function confirmBooking(){let phone=$('phone').value.trim(),date=$('date').value,time=$('time').value,duration=+$('duration').value,p=+$('players').value,payment=$('payment').value,m=$('message');m.innerHTML='';if(!/^\d{10}$/.test(phone)){m.innerHTML='<div class="bad">Enter a valid 10-digit mobile number.</div>';return}if(!date||date<today()){m.innerHTML='<div class="bad">Choose a valid date.</div>';return}if(date===today()&&mins(time)<=now.getHours()*60+now.getMinutes()){m.innerHTML='<div class="bad">This time has already passed.</div>';return}if(!free(selected,date,time,duration)){m.innerHTML='<div class="bad">This screen is already booked. Choose another screen or time.</div>';return}let b={id:'PP'+Date.now().toString().slice(-7),phone,date,time,duration,players:p,screen:selected,amount:rates[p]*duration,payment,status:'Confirmed'};bookings.push(b);localStorage.setItem('pp_bookings',JSON.stringify(bookings));m.innerHTML=`<div class="good">✓ Demo booking confirmed!<br>Booking ID: <b>${b.id}</b><br>${b.screen} · ${p} players · ₹${b.amount}<br>${payment}</div>`;renderOrders()}
-function renderOrders(){let mine=bookings.filter(b=>b.phone===$('phone').value.trim());$('orderlist').innerHTML=mine.length?mine.map(b=>`<div class="panel"><b>${b.screen}</b> <span style="color:#7ee2a2">● ${b.status}</span><div class="muted" style="margin:8px 0">${b.date} · ${b.time} · ${b.duration} hour(s) · ${b.players} players</div><b>₹${b.amount}</b><div class="muted">Booking ID: ${b.id}</div></div>`).join(''):'Enter your booking mobile number on the booking screen to view matching demo bookings.'}
-renderScreens();price();
-if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+let consoleType='PS5';
+const rates={PS5:{1:100,2:150,3:200,4:250},PS2:{1:50,2:50,3:80,4:100}};
+function setConsole(type){consoleType=type;document.getElementById('ps5tab').classList.toggle('active',type==='PS5');document.getElementById('ps2tab').classList.toggle('active',type==='PS2');let s=document.getElementById('screen');s.innerHTML='';let count=type==='PS5'?5:1;for(let i=1;i<=count;i++){let o=document.createElement('option');o.value=type+' '+i;o.textContent=type+' Screen '+i;s.appendChild(o)}updateTotal()}
+function updateTotal(){let p=+document.getElementById('players').value,d=+document.getElementById('duration').value;document.getElementById('total').textContent='Total: ₹'+(rates[consoleType][p]*d)}
+function book(){let date=document.getElementById('date').value,time=document.getElementById('time').value;if(!date||!time){alert('Please select booking date and start time.');return}let booking={console:consoleType,screen:document.getElementById('screen').value,players:+document.getElementById('players').value,duration:+document.getElementById('duration').value,date,time,total:rates[consoleType][+document.getElementById('players').value]*+document.getElementById('duration').value};let all=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');all.push(booking);localStorage.setItem('pp_demo_bookings',JSON.stringify(all));alert('Demo booking saved on this device. Total: ₹'+booking.total)}
+document.getElementById('date').min=new Date().toISOString().slice(0,10);setConsole('PS5');
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
