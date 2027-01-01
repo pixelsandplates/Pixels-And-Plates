@@ -81,27 +81,42 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 function setConsole(t){consoleType=t;document.getElementById('ps5tab').className='btn '+(t==='PS5'?'chosen':'secondary');document.getElementById('ps2tab').className='btn '+(t==='PS2'?'chosen':'secondary');let s=document.getElementById('screen');s.innerHTML='';for(let i=1;i<=(t==='PS5'?5:1);i++){let o=document.createElement('option');o.value=t+' '+i;o.textContent=t+' Screen '+i;s.appendChild(o)}calc()}
 function calc(){let p=+players.value,d=+duration.value;total.textContent='Total: ₹'+rates[consoleType][p]*d}
 function demoBook(){
-  const customerName=document.getElementById('bookingName').value.trim();const customerMobile=document.getElementById('bookingMobile').value.trim();if(!customerName||!/^[6-9]\d{9}$/.test(customerMobile)){alert('Please enter your name and a valid 10-digit mobile number.');return}if(!date.value||!time.value){alert('Please choose date and time.');return}
-  const item={console:consoleType,screen:screen.value,players:+players.value,duration:+duration.value,date:date.value,time:time.value,total:rates[consoleType][+players.value]*+duration.value};
+  const nameEl=document.getElementById('bookingName');
+  const mobileEl=document.getElementById('bookingMobile');
+  const dateEl=document.getElementById('date');
+  const timeEl=document.getElementById('time');
+  const screenEl=document.getElementById('screen');
+  const playersEl=document.getElementById('players');
+  const durationEl=document.getElementById('duration');
+  const customerName=nameEl.value.trim();
+  const customerMobile=mobileEl.value.trim();
+  if(!customerName||!/^[6-9]\d{9}$/.test(customerMobile)){alert('Please enter your name and a valid 10-digit mobile number.');return}
+  if(!dateEl.value||!timeEl.value){alert('Please choose date and time.');return}
+  const playerCount=Number(playersEl.value);
+  const hours=Number(durationEl.value);
+  const selectedScreen=screenEl.value || (consoleType+' Screen 1');
+  const item={console:consoleType,screen:selectedScreen,players:playerCount,duration:hours,date:dateEl.value,time:timeEl.value,total:rates[consoleType][playerCount]*hours};
   let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');
   a.push(item);localStorage.setItem('pp_demo_bookings',JSON.stringify(a));renderBookings();
-  const messageName=document.getElementById('bookingName').value.trim();
-  const messageMobile=document.getElementById('bookingMobile').value.trim();
+  const [year,month,day]=item.date.split('-').map(Number);
+  const readableDate=new Date(year,month-1,day).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const [hour,minute]=item.time.split(':').map(Number);
+  const readableTime=new Date(2000,0,1,hour,minute).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
   const message=[
-    '*PIXELS AND PLATES - BOOKING REQUEST*',
+    '*PIXELS AND PLATES — BOOKING REQUEST*',
     '',
-    'Name: '+messageName,
-    'Mobile: +91 '+messageMobile,
+    'Name: '+customerName,
+    'Mobile: +91 '+customerMobile,
     'Console: '+item.console,
     'Screen: '+item.screen,
     'Players: '+item.players,
     'Duration: '+item.duration+' hour(s)',
-    'Date: '+item.date,
-    'Start time: '+item.time,
-    'Total amount: ₹'+item.total,
+    'Date: '+readableDate,
+    'Time: '+readableTime,
+    'Total: ₹'+item.total,
     '',
-    'Please confirm my booking.'
-  ].join('\\n');
+    'Please confirm availability.'
+  ].join('\n');
   window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(message);
 }
 function renderBookings(){let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');bookingHistory.innerHTML=a.length?a.map(x=>`${x.date} • ${x.time} • ${x.screen} • ₹${x.total}`).join('<br>'):'No demo bookings on this device yet.'}
