@@ -35,7 +35,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 .game-detail-top strong{font-size:15px}
 .game-detail-poster{display:block;width:100%;max-width:850px;height:auto;object-fit:contain;margin:0 auto;border-radius:10px}
 .game-detail-note{max-width:850px;margin:10px auto;color:#cfc4d5;font-size:12px;text-align:center}
-.game-card{cursor:default}.game-card:active{transform:none}.game-card .pad{padding:8px 10px 10px}.game-card h3{font-size:13px;margin:0;line-height:1.3}\n</style></head><body>
+.game-card{cursor:default}.game-card:active{transform:none}.game-card .pad{padding:8px 10px 10px}.game-card h3{font-size:13px;margin:0;line-height:1.3}\n
+body.auth-locked{padding-bottom:24px}
+body.auth-locked nav{display:none!important}
+body.auth-locked main .page{display:none!important}
+body.auth-locked main #profile{display:block!important;max-width:520px;margin:22px auto}
+body.auth-locked #profile .section{display:none!important}
+body.auth-locked #profile .heading{font-size:23px;text-align:center;margin:12px 0 6px}
+body.auth-locked #profile .sub{text-align:center;margin-bottom:18px}
+</style></head><body class="auth-locked">
 <header><img src="pixels-and-plates-banner.png" alt="Pixels and Plates logo"><div class="brand-tagline">BOOK A SCREEN FROM HOME</div></header>
 <main>
 <section id="home" class="page active">
@@ -79,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 let consoleType='PS5',photoIndex=0;const rates={PS5:{1:100,2:150,3:200,4:250},PS2:{1:50,2:50,3:80,4:100}};
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderBookings();if(id==='reviews')renderReviews()}
+function showPage(id){if(!window.ppAuthenticated&&id!=='profile'){id='profile';}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderBookings();if(id==='reviews')renderReviews()}
 function setConsole(t){consoleType=t;document.getElementById('ps5tab').className='btn '+(t==='PS5'?'chosen':'secondary');document.getElementById('ps2tab').className='btn '+(t==='PS2'?'chosen':'secondary');let s=document.getElementById('screen');s.innerHTML='';for(let i=1;i<=(t==='PS5'?5:1);i++){let o=document.createElement('option');o.value=t+' '+i;o.textContent=t+' Screen '+i;s.appendChild(o)}calc()}
 function calc(){let p=+players.value,d=+duration.value;total.textContent='Total: ₹'+rates[consoleType][p]*d}
 function demoBook(){if(!date.value||!time.value){alert('Please choose date and time.');return}let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');let item={console:consoleType,screen:screen.value,players:+players.value,duration:+duration.value,date:date.value,time:time.value,total:rates[consoleType][+players.value]*+duration.value};a.push(item);localStorage.setItem('pp_demo_bookings',JSON.stringify(a));alert('Demo booking saved on this device. Total ₹'+item.total);renderBookings()}
@@ -94,7 +102,7 @@ function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 // Firebase phone OTP sign-in. Indian users enter only their 10-digit number.
 const firebaseConfig={apiKey:"AIzaSyAq1KIeWj_ckHauqu28CslHvtXliDmf5v0",authDomain:"pixels-and-plates.firebaseapp.com",projectId:"pixels-and-plates",storageBucket:"pixels-and-plates.firebasestorage.app",messagingSenderId:"1085552654679",appId:"1:1085552654679:web:af825795032e1019876612",measurementId:"G-B0T3GK4NTJ"};
 let firebaseAuth=null,confirmationResult=null,recaptchaVerifier=null;
-try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);firebaseAuth=firebase.auth();firebaseAuth.languageCode='en';firebaseAuth.onAuthStateChanged(user=>{const out=document.getElementById('signedOutBox'),inside=document.getElementById('signedInBox');if(user){out.style.display='none';inside.style.display='block';document.getElementById('profilePhone').textContent=user.phoneNumber||'Verified phone';}else{out.style.display='block';inside.style.display='none';}});}catch(e){console.error('Firebase initialization failed',e);}
+try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);firebaseAuth=firebase.auth();firebaseAuth.languageCode='en';firebaseAuth.onAuthStateChanged(user=>{const out=document.getElementById('signedOutBox'),inside=document.getElementById('signedInBox');window.ppAuthenticated=!!user;if(user){document.body.classList.remove('auth-locked');out.style.display='none';inside.style.display='block';document.getElementById('profilePhone').textContent=user.phoneNumber||'Verified phone';showPage('home');}else{document.body.classList.add('auth-locked');out.style.display='block';inside.style.display='none';showPage('profile');}});}catch(e){console.error('Firebase initialization failed',e);}
 function setupRecaptcha(){if(recaptchaVerifier)return;recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible',callback:()=>{}});}
 async function sendLoginOtp(){const msg=document.getElementById('authMessage');const raw=document.getElementById('loginPhone').value.replace(/\D/g,'');if(!/^\d{10}$/.test(raw)){msg.textContent='Please 10-digit Indian mobile number enter karo.';return;}if(!firebaseAuth){msg.textContent='Firebase load nahi hua. Page refresh karke try karo.';return;}try{msg.textContent='OTP bhej rahe hain…';setupRecaptcha();confirmationResult=await firebaseAuth.signInWithPhoneNumber('+91'+raw,recaptchaVerifier);document.getElementById('otpBox').style.display='block';msg.textContent='OTP SMS bhej diya gaya hai. Message check karo.';}catch(e){msg.textContent='OTP nahi bhej paye: '+(e.code||e.message);if(recaptchaVerifier){try{recaptchaVerifier.clear();}catch(_){}recaptchaVerifier=null;}}}
 async function verifyLoginOtp(){const code=document.getElementById('loginOtp').value.trim(),msg=document.getElementById('authMessage');if(!confirmationResult){msg.textContent='Pehle Send OTP dabao.';return;}if(!/^\d{6}$/.test(code)){msg.textContent='6-digit OTP enter karo.';return;}try{await confirmationResult.confirm(code);msg.textContent='Login successful!';}catch(e){msg.textContent='OTP verify nahi hua: '+(e.code||e.message);}}
