@@ -191,7 +191,7 @@ function membershipRequest(plan){
  window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(lines.join('\\n'));
 }
 
-function renderBookings(){let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');bookingHistory.innerHTML=a.length?a.map(x=>`${x.date} • ${x.time} • ${x.screen} • ₹${x.total}`).join('<br>'):'No demo bookings on this device yet.'}
+function renderBookings(){const historyEl=document.getElementById('bookingHistory');if(!historyEl)return;let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');historyEl.innerHTML=a.length?a.map(x=>`${x.date} • ${x.time} • ${x.screen} • ₹${x.total}`).join('<br>'):'No demo bookings on this device yet.'}
 function openPhoto(img){let all=[...document.querySelectorAll('#galleryGrid img')];let match=all.findIndex(x=>x.getAttribute('src')===img.getAttribute('src'));photoIndex=match<0?0:match;bigPhoto.src=all[photoIndex].src;lightbox.classList.add('open')}
 function movePhoto(n){let all=[...document.querySelectorAll('#galleryGrid img')];photoIndex=(photoIndex+n+all.length)%all.length;bigPhoto.src=all[photoIndex].src}
 function closePhoto(){lightbox.classList.remove('open')}
