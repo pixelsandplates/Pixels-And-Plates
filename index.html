@@ -49,6 +49,24 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 .package-badge{position:absolute;right:12px;top:12px;background:#f044c8;color:white;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:.5px}
 .package-booking{margin-top:14px}
 @media(min-width:650px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.package-card{padding:15px 13px}.package-hours{font-size:23px}}
+
+.membership-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.membership-card{background:linear-gradient(145deg,#21172c,#15111d);border:1px solid #59345f;border-radius:15px;padding:16px}
+.membership-card.vip{border-color:#c16be8;box-shadow:0 0 0 1px #c16be833}
+.membership-price{font-size:27px;font-weight:900;margin:5px 0;color:#fff}
+.membership-card ul{padding-left:19px;margin:10px 0;color:#d7cfdf;line-height:1.7}
+.membership-qr{display:block;width:min(100%,280px);height:auto;margin:12px auto;background:#fff;border-radius:12px;padding:5px}
+.membership-note{font-size:12px;color:#bcb4c7;line-height:1.5}
+@media(min-width:650px){.membership-grid{grid-template-columns:1fr 1fr}}
+
+.membership-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.membership-card{background:linear-gradient(145deg,#21172c,#15111d);border:1px solid #59345f;border-radius:15px;padding:16px}
+.membership-card.vip{border-color:#c16be8;box-shadow:0 0 0 1px #c16be833}
+.membership-price{font-size:27px;font-weight:900;margin:5px 0;color:#fff}
+.membership-card ul{padding-left:19px;margin:10px 0;color:#d7cfdf;line-height:1.7}
+.membership-qr{display:block;width:min(100%,280px);height:auto;margin:12px auto;background:#fff;border-radius:12px;padding:5px}
+.membership-note{font-size:12px;color:#bcb4c7;line-height:1.5}
+@media(min-width:650px){.membership-grid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><img src="pixels-and-plates-banner.png" alt="Pixels and Plates logo"><div class="brand-tagline">BOOK A SCREEN FROM HOME</div></header>
 <main>
@@ -93,6 +111,34 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 <button class="btn full" onclick="bookPackage()">CONTINUE ON WHATSAPP</button>
 <p class="muted">Your request will open in WhatsApp. Booking is confirmed only after Pixels and Plates replies.</p>
 </div>
+
+<div class="section" id="membershipPlans">
+ <div class="heading">Membership Plans</div>
+ <div class="sub">Join the Pixels and Plates community and unlock member rewards.</div>
+ <div class="membership-grid">
+  <article class="membership-card">
+   <div class="package-kicker">FREE MEMBER</div><div class="membership-price">₹0</div>
+   <ul><li>Free digital membership request</li><li>1X XP points</li><li>Access to eligible XP rewards</li><li>Member updates and offers</li></ul>
+   <button class="btn full" onclick="membershipRequest('Free')">JOIN FREE</button>
+  </article>
+  <article class="membership-card vip">
+   <span class="package-badge">VIP</span><div class="package-kicker">PREMIUM MEMBER</div><div class="membership-price">₹499 <small style="font-size:13px;color:#d7cfdf">/ 30 days</small></div>
+   <ul><li>10% gaming discount</li><li>1.5X XP points</li><li>Priority booking, subject to availability</li><li>Exclusive tournament offers</li><li>Premium digital membership card</li></ul>
+   <button class="btn full" onclick="document.getElementById('vipPayment').scrollIntoView({behavior:'smooth',block:'start'})">SCAN &amp; PAY ₹499</button>
+  </article>
+ </div>
+ <div class="bookingbox" id="vipPayment">
+  <h2 style="margin:0 0 5px;font-size:17px">Premium VIP Payment</h2>
+  <p class="muted">Scan this original UPI QR and pay exactly ₹499.</p>
+  <img class="membership-qr" src="membership-upi-qr.jpeg" alt="Pixels and Plates UPI payment QR code">
+  <p class="membership-note" style="text-align:center">Enter ₹499 in your UPI app. Keep your payment screenshot ready.</p>
+  <label>Your name</label><input id="memberName" placeholder="Enter your name">
+  <label>Mobile number</label><input id="memberMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+  <button class="btn full" onclick="membershipRequest('Premium VIP')">SEND PAYMENT PROOF ON WHATSAPP</button>
+  <p class="membership-note">After WhatsApp opens, attach your payment screenshot and send it. VIP status is activated only after the team verifies the payment. Membership is valid for 30 days from activation.</p>
+ </div>
+</div>
+
 </section>
 <section id="reviews" class="page"><div class="heading">Reviews & ratings</div><div class="sub">Tell us how your gaming session went.</div><div class="bookingbox"><label>Your name</label><input id="reviewName" placeholder="Enter your name"><label>Your rating</label><select id="reviewStars"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★☆ - Very good</option><option value="3">★★★☆☆ - Good</option><option value="2">★★☆☆☆ - Could be better</option><option value="1">★☆☆☆☆ - Poor</option></select><label>Your review</label><textarea id="reviewText" rows="3" placeholder="Write about your experience"></textarea><button class="btn full" style="margin-top:12px" onclick="addReview()">Submit review (demo)</button><p class="muted">Preview only: reviews are stored in this browser and are not publicly shared or moderated.</p></div><div class="section panel"><div class="row"><h2 style="margin:0">Customer reviews</h2><span class="pill" id="ratingAvg">No ratings yet</span></div><div id="reviewList"></div></div></section>
 <section id="profile" class="page"><div class="heading">Your profile</div><div class="sub">Your Pixels and Plates account.</div><div class="panel"><h2 id="profileName">Welcome, gamer!</h2><p class="muted">Registered mobile number:</p><p id="profilePhone" style="font-weight:700"></p><button class="btn secondary full" onclick="logoutUser()">Log out</button><button class="btn full" style="margin-top:10px" onclick="showPage('booking')">Make a booking</button></div><div id="adminResetPanel" class="panel auth-hidden"><h2>Admin: Reset customer password</h2><p class="muted">Enter the customer's mobile number and a temporary password. Admin access must be enabled securely on the backend.</p><label>Customer mobile number</label><input id="adminCustomerMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><label>New temporary password</label><input id="adminNewPassword" type="password" placeholder="At least 8 characters"><button class="btn full" style="margin-top:12px" onclick="adminResetCustomerPassword()">RESET PASSWORD</button><div id="adminResetMessage" class="muted"></div></div><div class="section panel"><h2>Booking history</h2><div id="bookingHistory" class="muted">Your bookings saved on this device will appear here.</div></div></section>
@@ -170,6 +216,18 @@ function bookPackage(){
  const packageName=h===2?'Quick Play':h===3?'Gaming Blast':'Pro Gamer';
  const msg=['*PIXELS AND PLATES — GAMING PACKAGE REQUEST*','', 'Name: '+name,'Mobile: +91 '+mobile,'Package: '+packageName,'Console: '+c,'Screen: '+s,'Players: '+p,'Duration: '+h+' hours','Date: '+dateText,'Time: '+timeText,'Total: ₹'+totalPrice,'','Please confirm availability.'].join('\n');
  window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(msg);
+}
+
+
+function membershipRequest(plan){
+ const name=document.getElementById('memberName')?.value.trim()||'';
+ const mobile=document.getElementById('memberMobile')?.value.trim()||'';
+ if(!name){alert('Please enter your name.');return}
+ if(!/^[6-9]\\d{9}$/.test(mobile)){alert('Please enter a valid 10-digit mobile number.');return}
+ const lines=['*PIXELS AND PLATES — MEMBERSHIP REQUEST*','', 'Membership: '+plan,'Name: '+name,'Mobile: +91 '+mobile];
+ if(plan==='Premium VIP'){lines.push('Amount paid: ₹499','Validity: 30 days','Please find my payment screenshot attached. Please verify and activate my VIP membership.')}
+ else {lines.push('Joining fee: Free','Please help me register as a Free Member.')}
+ window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(lines.join('\\n'));
 }
 
 function renderBookings(){let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');bookingHistory.innerHTML=a.length?a.map(x=>`${x.date} • ${x.time} • ${x.screen} • ₹${x.total}`).join('<br>'):'No demo bookings on this device yet.'}
