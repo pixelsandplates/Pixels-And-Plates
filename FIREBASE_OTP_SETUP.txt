@@ -1,15 +1,16 @@
-PIXELS AND PLATES — PHONE OTP LOGIN SETUP
+PIXELS AND PLATES — UPDATED PHONE OTP LOGIN
 
-Phone OTP login and a basic profile screen have been added.
+Changes in this ZIP:
+- Indian mobile field accepts exactly 10 digits; +91 is added automatically.
+- Firebase reCAPTCHA uses invisible mode, so the checkbox should not normally appear.
 
-BEFORE TESTING IN FIREBASE CONSOLE:
-1. Authentication > Settings > Authorized domains: add rizwaana86-web.github.io.
-2. Authentication > Sign-in method: confirm Phone is Enabled.
-3. If SMS region policy is restricted, allow India (+91).
-4. Firebase previously showed a 10 SMS/day quota for this new project. Test carefully; billing may be needed for a higher quota.
+Important: Firebase Web Phone Authentication requires reCAPTCHA anti-abuse verification. Invisible mode does NOT guarantee that Google will never show a challenge; Firebase may display one when it considers it necessary. It cannot safely be disabled from website code.
 
-UPLOAD:
-Upload every file in this ZIP to the ROOT of the GitHub repository, replacing index.html, then Commit changes. Open the live site > Profile. Enter +91XXXXXXXXXX, complete reCAPTCHA, then enter the SMS OTP.
+Firebase Console checklist:
+1. Authentication > Sign-in method: Phone must be Enabled.
+2. Authentication > Settings > Authorized domains: add rizwaana86-web.github.io.
+3. Check SMS region policy permits India (+91).
+4. New Firebase projects may have a small SMS daily quota.
+5. Upload all ZIP contents to the repository root and commit changes.
 
-LIMITATIONS:
-Bookings and reviews are still saved only in the current browser. They are not yet linked to accounts or stored in a shared database. OTP login does not grant admin rights. Keep Firebase security rules restrictive.
+Bookings/reviews remain local browser demo data and are not yet synced to user accounts or a shared database.
