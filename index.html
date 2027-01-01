@@ -78,7 +78,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 </div>
 <div class="section home-games"><div class="row"><h2>Popular Games</h2><button class="btn secondary" onclick="showPage('games')">View all games</button></div><div class="games-grid"><article class="game-card"><img src="ea-sports-fc-26.jpeg" alt="EA Sports FC 26" loading="lazy"><div class="pad"><h3>EA Sports FC 26</h3><div class="player-count">1–4 Players</div></div></article><article class="game-card"><img src="wwe-2k26.jpg" alt="WWE 2K26" loading="lazy"><div class="pad"><h3>WWE 2K26</h3><div class="player-count">1–4 Players</div></div></article><article class="game-card"><img src="tekken-8.jpeg" alt="Tekken 8" loading="lazy"><div class="pad"><h3>Tekken 8</h3><div class="player-count">1–2 Players</div></div></article><article class="game-card"><img src="gta-6.jpeg" alt="GTA 6" loading="lazy"><div class="pad"><h3>GTA 6</h3><div class="player-count">1 Player</div></div></article></div></div>
 <div class="section"><div class="row"><h2>Inside our gaming zone</h2><button class="btn secondary" onclick="showPage('gallery')">View gallery</button></div><div class="gallery"><img src="reception.jpeg" onclick="openPhoto(this)" alt="Reception"><img src="lounge-sofa.jpeg" onclick="openPhoto(this)" alt="Lounge"><img src="gaming-area.jpeg" onclick="openPhoto(this)" alt="Gaming area"></div></div>
-<div class="section panel"><div class="row"><div><h2 style="margin:0">How was your visit?</h2><div class="muted">Share a rating with us.</div></div><button class="btn" onclick="showPage('reviews')">Rate us</button></div></div>
+
 </section>
 <section id="booking" class="page"><div class="heading">Book your session</div><div class="sub">Choose console, players and your preferred time.</div><div class="bookingbox">
 <div class="tabs"><button class="btn chosen" id="ps5tab" onclick="setConsole('PS5')">PS5 • 5 screens</button><button class="btn secondary" id="ps2tab" onclick="setConsole('PS2')">PS2 • 1 screen</button></div>
@@ -100,7 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
  </div>
 </div>
 </section>
-<section id="reviews" class="page"><div class="heading">Reviews & ratings</div><div class="sub">Tell us how your gaming session went.</div><div class="bookingbox"><label>Your name</label><input id="reviewName" placeholder="Enter your name"><label>Your rating</label><select id="reviewStars"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★☆ - Very good</option><option value="3">★★★☆☆ - Good</option><option value="2">★★☆☆☆ - Could be better</option><option value="1">★☆☆☆☆ - Poor</option></select><label>Your review</label><textarea id="reviewText" rows="3" placeholder="Write about your experience"></textarea><button class="btn full" style="margin-top:12px" onclick="addReview()">Submit review (demo)</button><p class="muted">Preview only: reviews are stored in this browser and are not publicly shared or moderated.</p></div><div class="section panel"><div class="row"><h2 style="margin:0">Customer reviews</h2><span class="pill" id="ratingAvg">No ratings yet</span></div><div id="reviewList"></div></div></section>
+
 
 <footer>PIXELS AND PLATES • YOUR GAMING ZONE</footer>
 </main>
@@ -110,12 +110,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 <button data-page="games" onclick="showPage('games')"><b>🎮</b>Games</button>
 <button data-page="gallery" onclick="showPage('gallery')"><b>▧</b>Gallery</button>
 <button data-page="offers" onclick="showPage('offers')"><b>％</b>Packages</button>
-<button data-page="reviews" onclick="showPage('reviews')"><b>★</b>Reviews</button>
+
 </nav>
 <div class="lightbox" id="lightbox"><button class="close" onclick="closePhoto()">✕</button><button class="prev" onclick="movePhoto(-1)">‹</button><img id="bigPhoto" alt="Full-screen gallery photo"><button class="next" onclick="movePhoto(1)">›</button></div>
 <script>
 let consoleType='PS5',photoIndex=0;const rates={PS5:{1:100,2:150,3:200,4:250},PS2:{1:50,2:50,3:80,4:100}};
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='booking'){setConsole(consoleType||'PS5')}if(id==='reviews')renderReviews()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='booking'){setConsole(consoleType||'PS5')}}
 function setConsole(t){consoleType=t;document.getElementById('ps5tab').className='btn '+(t==='PS5'?'chosen':'secondary');document.getElementById('ps2tab').className='btn '+(t==='PS2'?'chosen':'secondary');let s=document.getElementById('screen');s.innerHTML='';let names=t==='PS5'?['Main Hall Screen','Front Cabin Screen 1','Front Cabin Screen 2','Left Side Cabin Screen','Right Side Cabin Screen']:['Classic Screen'];names.forEach(name=>{let o=document.createElement('option');o.value=name;o.textContent=name;s.appendChild(o)});calc()}
 let selectedPackageHours=0;
 function calc(){let p=+players.value,d=+duration.value;let amount=(selectedPackageHours===d&&packagePrices[consoleType]&&packagePrices[consoleType][p]&&packagePrices[consoleType][p][d])?packagePrices[consoleType][p][d]:rates[consoleType][p]*d;total.textContent='Total: ₹'+amount}
@@ -196,10 +196,6 @@ function openPhoto(img){let all=[...document.querySelectorAll('#galleryGrid img'
 function movePhoto(n){let all=[...document.querySelectorAll('#galleryGrid img')];photoIndex=(photoIndex+n+all.length)%all.length;bigPhoto.src=all[photoIndex].src}
 function closePhoto(){lightbox.classList.remove('open')}
 galleryGrid.querySelectorAll('img').forEach(img=>img.addEventListener('click',()=>openPhoto(img)));
-function addReview(){let n=reviewName.value.trim(),t=reviewText.value.trim(),s=+reviewStars.value;if(!n||!t){alert('Please enter your name and review.');return}let a=JSON.parse(localStorage.getItem('pp_demo_reviews')||'[]');a.unshift({n,t,s});localStorage.setItem('pp_demo_reviews',JSON.stringify(a));reviewName.value='';reviewText.value='';renderReviews();alert('Demo review saved on this device.')}
-function renderReviews(){let a=JSON.parse(localStorage.getItem('pp_demo_reviews')||'[]');reviewList.innerHTML=a.length?a.map(x=>`<div class="review"><div class="row"><b>${escapeText(x.n)}</b><span class="stars">${'★'.repeat(x.s)}${'☆'.repeat(5-x.s)}</span></div><div class="muted">${escapeText(x.t)}</div></div>`).join(''):'<p class="muted">No reviews yet. Be the first to rate us!</p>';ratingAvg.textContent=a.length?(a.reduce((v,x)=>v+x.s,0)/a.length).toFixed(1)+' ★ average':'No ratings yet'}
-function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
 date.min=new Date().toISOString().slice(0,10);document.getElementById('packageDate').min=new Date().toISOString().slice(0,10);setConsole('PS5');setPackageScreens();calcPackage();renderReviews();
 </script>
 </body></html>
