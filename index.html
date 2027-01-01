@@ -84,7 +84,30 @@ let consoleType='PS5',photoIndex=0;const rates={PS5:{1:100,2:150,3:200,4:250},PS
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderBookings();if(id==='reviews')renderReviews()}
 function setConsole(t){consoleType=t;document.getElementById('ps5tab').className='btn '+(t==='PS5'?'chosen':'secondary');document.getElementById('ps2tab').className='btn '+(t==='PS2'?'chosen':'secondary');let s=document.getElementById('screen');s.innerHTML='';for(let i=1;i<=(t==='PS5'?5:1);i++){let o=document.createElement('option');o.value=t+' '+i;o.textContent=t+' Screen '+i;s.appendChild(o)}calc()}
 function calc(){let p=+players.value,d=+duration.value;total.textContent='Total: ₹'+rates[consoleType][p]*d}
-function demoBook(){if(!date.value||!time.value){alert('Please choose date and time.');return}let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');let item={console:consoleType,screen:screen.value,players:+players.value,duration:+duration.value,date:date.value,time:time.value,total:rates[consoleType][+players.value]*+duration.value};a.push(item);localStorage.setItem('pp_demo_bookings',JSON.stringify(a));alert('Demo booking saved on this device. Total ₹'+item.total);renderBookings()}
+function demoBook(){
+  if(!date.value||!time.value){alert('Please choose date and time.');return}
+  const item={console:consoleType,screen:screen.value,players:+players.value,duration:+duration.value,date:date.value,time:time.value,total:rates[consoleType][+players.value]*+duration.value};
+  let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');
+  a.push(item);localStorage.setItem('pp_demo_bookings',JSON.stringify(a));renderBookings();
+  const customerName=(document.getElementById('profileName')?.textContent||'').replace(/^Welcome,\\s*/,'').replace(/!$/,'').trim();
+  const customerMobile=(document.getElementById('profilePhone')?.textContent||'').trim();
+  const message=[
+    '*PIXELS AND PLATES - BOOKING REQUEST*',
+    '',
+    'Name: '+(customerName||'Not provided'),
+    'Mobile: '+(customerMobile||'Not provided'),
+    'Console: '+item.console,
+    'Screen: '+item.screen,
+    'Players: '+item.players,
+    'Duration: '+item.duration+' hour(s)',
+    'Date: '+item.date,
+    'Start time: '+item.time,
+    'Total amount: ₹'+item.total,
+    '',
+    'Please confirm my booking.'
+  ].join('\\n');
+  window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(message);
+}
 function renderBookings(){let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');bookingHistory.innerHTML=a.length?a.map(x=>`${x.date} • ${x.time} • ${x.screen} • ₹${x.total}`).join('<br>'):'No demo bookings on this device yet.'}
 function openPhoto(img){let all=[...document.querySelectorAll('#galleryGrid img')];let match=all.findIndex(x=>x.getAttribute('src')===img.getAttribute('src'));photoIndex=match<0?0:match;bigPhoto.src=all[photoIndex].src;lightbox.classList.add('open')}
 function movePhoto(n){let all=[...document.querySelectorAll('#galleryGrid img')];photoIndex=(photoIndex+n+all.length)%all.length;bigPhoto.src=all[photoIndex].src}
