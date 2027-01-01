@@ -1,0 +1,15 @@
+PIXELS AND PLATES — PHONE OTP LOGIN SETUP
+
+Phone OTP login and a basic profile screen have been added.
+
+BEFORE TESTING IN FIREBASE CONSOLE:
+1. Authentication > Settings > Authorized domains: add rizwaana86-web.github.io.
+2. Authentication > Sign-in method: confirm Phone is Enabled.
+3. If SMS region policy is restricted, allow India (+91).
+4. Firebase previously showed a 10 SMS/day quota for this new project. Test carefully; billing may be needed for a higher quota.
+
+UPLOAD:
+Upload every file in this ZIP to the ROOT of the GitHub repository, replacing index.html, then Commit changes. Open the live site > Profile. Enter +91XXXXXXXXXX, complete reCAPTCHA, then enter the SMS OTP.
+
+LIMITATIONS:
+Bookings and reviews are still saved only in the current browser. They are not yet linked to accounts or stored in a shared database. OTP login does not grant admin rights. Keep Firebase security rules restrictive.
