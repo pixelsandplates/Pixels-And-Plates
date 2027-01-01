@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 <section id="booking" class="page"><div class="heading">Book your session</div><div class="sub">Choose console, players and your preferred time.</div><div class="bookingbox">
 <div class="tabs"><button class="btn chosen" id="ps5tab" onclick="setConsole('PS5')">PS5 • 5 screens</button><button class="btn secondary" id="ps2tab" onclick="setConsole('PS2')">PS2 • 1 screen</button></div>
 <label>Choose screen</label><select id="screen"></select><label>Number of players</label><select id="players" onchange="calc()"><option value="1">1 Player</option><option value="2">2 Players</option><option value="3">3 Players</option><option value="4">4 Players</option></select>
-<label>Duration</label><select id="duration" onchange="calc()"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select>
+<label>Duration</label><select id="duration" onchange="selectedPackageHours=0;calc()"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option></select>
 <label>Your name</label><input type="text" id="bookingName" autocomplete="name" placeholder="Enter your name"><label>Mobile number</label><input type="tel" id="bookingMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><label>Date</label><input type="date" id="date"><label>Start time</label><input type="time" id="time"><div class="total" id="total">Total: ₹100</div><button class="btn full" onclick="demoBook()">Continue booking</button>
 <p class="muted">Booking request will open in WhatsApp. Your booking is confirmed only after Pixels and Plates replies.</p>
 </div><div class="section panel"><h2>Hourly pricing</h2><div class="muted">PS5: 1P ₹100 • 2P ₹150 • 3P ₹200 • 4P ₹250</div><div class="muted" style="margin-top:8px">PS2: 1P ₹50 • 2P ₹50 • 3P ₹80 • 4P ₹100</div></div></section>
@@ -92,53 +92,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 <section id="offers" class="page">
 <div class="heading">Gaming Packages</div>
 <div class="sub">Choose your gaming time, console and favourite screen. Package price updates automatically.</div>
-<div class="package-grid">
- <article class="package-card"><div class="package-kicker">QUICK PLAY</div><div class="package-hours">2 HOURS</div><p class="muted">A quick gaming session with friends.</p><div class="package-from">Starting from ₹90</div><button class="btn full" onclick="choosePackage(2)">BOOK PACKAGE</button></article>
- <article class="package-card featured"><span class="package-badge">POPULAR</span><div class="package-kicker">GAMING BLAST</div><div class="package-hours">3 HOURS</div><p class="muted">More time. More matches. More fun.</p><div class="package-from">Starting from ₹135</div><button class="btn full" onclick="choosePackage(3)">BOOK PACKAGE</button></article>
- <article class="package-card"><div class="package-kicker">PRO GAMER</div><div class="package-hours">5 HOURS</div><p class="muted">The ultimate gaming session.</p><div class="package-from">Starting from ₹200</div><button class="btn full" onclick="choosePackage(5)">BOOK PACKAGE</button></article>
-</div>
-<div class="bookingbox package-booking" id="packageBooking">
-<h2 style="margin:0 0 5px;font-size:17px">Book your package</h2><p class="muted" style="margin:0">Select console and number of players to see your package price.</p>
-<label>Choose package</label><select id="packageDuration" onchange="calcPackage()"><option value="2">Quick Play — 2 Hours</option><option value="3">Gaming Blast — 3 Hours</option><option value="5">Pro Gamer — 5 Hours</option></select>
-<label>Choose console</label><select id="packageConsole" onchange="setPackageScreens();calcPackage()"><option value="PS5">PS5</option><option value="PS2">PS2</option></select>
-<label>Number of players</label><select id="packagePlayers" onchange="calcPackage()"><option value="1">1 Player</option><option value="2">2 Players</option><option value="3">3 Players</option><option value="4">4 Players</option></select>
-<label>Choose screen</label><select id="packageScreen"></select>
-<label>Your name</label><input id="packageName" autocomplete="name" placeholder="Enter your name">
-<label>Mobile number</label><input id="packageMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
-<label>Date</label><input id="packageDate" type="date">
-<label>Start time</label><input id="packageTime" type="time">
-<div class="total" id="packageTotal">Total: ₹180</div>
-<button class="btn full" onclick="bookPackage()">CONTINUE ON WHATSAPP</button>
-<p class="muted">Your request will open in WhatsApp. Booking is confirmed only after Pixels and Plates replies.</p>
-</div>
-
-<div class="section" id="membershipPlans">
- <div class="heading">Membership Plans</div>
- <div class="sub">Join the Pixels and Plates community and unlock member rewards.</div>
- <div class="membership-grid">
-  <article class="membership-card">
-   <div class="package-kicker">FREE MEMBER</div><div class="membership-price">₹0</div>
-   <ul><li>Free digital membership request</li><li>1X XP points</li><li>Access to eligible XP rewards</li><li>Member updates and offers</li></ul>
-   <button class="btn full" onclick="membershipRequest('Free')">JOIN FREE</button>
-  </article>
-  <article class="membership-card vip">
-   <span class="package-badge">VIP</span><div class="package-kicker">PREMIUM MEMBER</div><div class="membership-price">₹499 <small style="font-size:13px;color:#d7cfdf">/ 30 days</small></div>
-   <ul><li>10% gaming discount</li><li>1.5X XP points</li><li>Priority booking, subject to availability</li><li>Exclusive tournament offers</li><li>Premium digital membership card</li></ul>
-   <button class="btn full" onclick="document.getElementById('vipPayment').scrollIntoView({behavior:'smooth',block:'start'})">SCAN &amp; PAY ₹499</button>
-  </article>
- </div>
- <div class="bookingbox" id="vipPayment">
-  <h2 style="margin:0 0 5px;font-size:17px">Premium VIP Payment</h2>
-  <p class="muted">Scan this original UPI QR and pay exactly ₹499.</p>
-  <img class="membership-qr" src="membership-upi-qr.jpeg" alt="Pixels and Plates UPI payment QR code">
-  <p class="membership-note" style="text-align:center">Enter ₹499 in your UPI app. Keep your payment screenshot ready.</p>
-  <label>Your name</label><input id="memberName" placeholder="Enter your name">
-  <label>Mobile number</label><input id="memberMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
-  <button class="btn full" onclick="membershipRequest('Premium VIP')">SEND PAYMENT PROOF ON WHATSAPP</button>
-  <p class="membership-note">After WhatsApp opens, attach your payment screenshot and send it. VIP status is activated only after the team verifies the payment. Membership is valid for 30 days from activation.</p>
+<div class="section" id="gamingPackages">
+ <div class="package-grid">
+  <article class="package-card"><div class="package-kicker">QUICK PLAY</div><div class="package-hours">2 HOURS</div><p class="muted">A quick gaming session with friends.</p><div class="package-from">Starting from ₹90</div><button class="btn full" onclick="choosePackage(2)">BOOK PACKAGE</button></article>
+  <article class="package-card featured"><span class="package-badge">POPULAR</span><div class="package-kicker">GAMING BLAST</div><div class="package-hours">3 HOURS</div><p class="muted">More time. More matches. More fun.</p><div class="package-from">Starting from ₹135</div><button class="btn full" onclick="choosePackage(3)">BOOK PACKAGE</button></article>
+  <article class="package-card"><div class="package-kicker">PRO GAMER</div><div class="package-hours">5 HOURS</div><p class="muted">The ultimate gaming session.</p><div class="package-from">Starting from ₹200</div><button class="btn full" onclick="choosePackage(5)">BOOK PACKAGE</button></article>
  </div>
 </div>
-
 </section>
 <section id="reviews" class="page"><div class="heading">Reviews & ratings</div><div class="sub">Tell us how your gaming session went.</div><div class="bookingbox"><label>Your name</label><input id="reviewName" placeholder="Enter your name"><label>Your rating</label><select id="reviewStars"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★☆ - Very good</option><option value="3">★★★☆☆ - Good</option><option value="2">★★☆☆☆ - Could be better</option><option value="1">★☆☆☆☆ - Poor</option></select><label>Your review</label><textarea id="reviewText" rows="3" placeholder="Write about your experience"></textarea><button class="btn full" style="margin-top:12px" onclick="addReview()">Submit review (demo)</button><p class="muted">Preview only: reviews are stored in this browser and are not publicly shared or moderated.</p></div><div class="section panel"><div class="row"><h2 style="margin:0">Customer reviews</h2><span class="pill" id="ratingAvg">No ratings yet</span></div><div id="reviewList"></div></div></section>
 <section id="profile" class="page"><div class="heading">Your profile</div><div class="sub">Your Pixels and Plates account.</div><div class="panel"><h2 id="profileName">Welcome, gamer!</h2><p class="muted">Registered mobile number:</p><p id="profilePhone" style="font-weight:700"></p><button class="btn secondary full" onclick="logoutUser()">Log out</button><button class="btn full" style="margin-top:10px" onclick="showPage('booking')">Make a booking</button></div><div id="adminResetPanel" class="panel auth-hidden"><h2>Admin: Reset customer password</h2><p class="muted">Enter the customer's mobile number and a temporary password. Admin access must be enabled securely on the backend.</p><label>Customer mobile number</label><input id="adminCustomerMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><label>New temporary password</label><input id="adminNewPassword" type="password" placeholder="At least 8 characters"><button class="btn full" style="margin-top:12px" onclick="adminResetCustomerPassword()">RESET PASSWORD</button><div id="adminResetMessage" class="muted"></div></div><div class="section panel"><h2>Booking history</h2><div id="bookingHistory" class="muted">Your bookings saved on this device will appear here.</div></div></section>
@@ -158,7 +118,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:26px 0}
 let consoleType='PS5',photoIndex=0;const rates={PS5:{1:100,2:150,3:200,4:250},PS2:{1:50,2:50,3:80,4:100}};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderBookings();if(id==='reviews')renderReviews()}
 function setConsole(t){consoleType=t;document.getElementById('ps5tab').className='btn '+(t==='PS5'?'chosen':'secondary');document.getElementById('ps2tab').className='btn '+(t==='PS2'?'chosen':'secondary');let s=document.getElementById('screen');s.innerHTML='';let names=t==='PS5'?['Main Hall Screen','Front Cabin Screen 1','Front Cabin Screen 2','Left Side Cabin Screen','Right Side Cabin Screen']:['Classic Screen'];names.forEach(name=>{let o=document.createElement('option');o.value=name;o.textContent=name;s.appendChild(o)});calc()}
-function calc(){let p=+players.value,d=+duration.value;total.textContent='Total: ₹'+rates[consoleType][p]*d}
+let selectedPackageHours=0;
+function calc(){let p=+players.value,d=+duration.value;let amount=(selectedPackageHours===d&&packagePrices[consoleType]&&packagePrices[consoleType][p]&&packagePrices[consoleType][p][d])?packagePrices[consoleType][p][d]:rates[consoleType][p]*d;total.textContent='Total: ₹'+amount}
 function demoBook(){
   const nameEl=document.getElementById('bookingName');
   const mobileEl=document.getElementById('bookingMobile');
@@ -174,7 +135,7 @@ function demoBook(){
   const playerCount=Number(playersEl.value);
   const hours=Number(durationEl.value);
   const selectedScreen=screenEl.value || (consoleType+' Screen 1');
-  const item={console:consoleType,screen:selectedScreen,players:playerCount,duration:hours,date:dateEl.value,time:timeEl.value,total:rates[consoleType][playerCount]*hours};
+  const item={console:consoleType,screen:selectedScreen,players:playerCount,duration:hours,date:dateEl.value,time:timeEl.value,total:(selectedPackageHours===hours&&packagePrices[consoleType]&&packagePrices[consoleType][playerCount]&&packagePrices[consoleType][playerCount][hours])?packagePrices[consoleType][playerCount][hours]:rates[consoleType][playerCount]*hours,package:selectedPackageHours===hours?({2:'Quick Play',3:'Gaming Blast',5:'Pro Gamer'}[hours]||''):''};
   let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');
   a.push(item);localStorage.setItem('pp_demo_bookings',JSON.stringify(a));renderBookings();
   const [year,month,day]=item.date.split('-').map(Number);
@@ -189,6 +150,7 @@ function demoBook(){
     'Console: '+item.console,
     'Screen: '+item.screen,
     'Players: '+item.players,
+    (item.package?'Package: '+item.package:'Booking type: Hourly booking'),
     'Duration: '+item.duration+' hour(s)',
     'Date: '+readableDate,
     'Time: '+readableTime,
@@ -203,7 +165,7 @@ const packagePrices={
  PS5:{1:{2:180,3:270,5:400},2:{2:270,3:400,5:600},3:{2:360,3:540,5:800},4:{2:450,3:675,5:1000}},
  PS2:{1:{2:90,3:135,5:200},2:{2:90,3:135,5:200},3:{2:145,3:215,5:320},4:{2:180,3:270,5:400}}
 };
-function choosePackage(hours){document.getElementById('packageDuration').value=String(hours);calcPackage();document.getElementById('packageBooking').scrollIntoView({behavior:'smooth',block:'start'})}
+function choosePackage(hours){selectedPackageHours=hours;document.getElementById('duration').value=String(hours);showPage('booking');calc()}
 function setPackageScreens(){const c=document.getElementById('packageConsole').value;const s=document.getElementById('packageScreen');const names=c==='PS5'?['Main Hall Screen','Front Cabin Screen 1','Front Cabin Screen 2','Left Side Cabin Screen','Right Side Cabin Screen']:['Classic Screen'];s.innerHTML='';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)})}
 function calcPackage(){const c=document.getElementById('packageConsole').value,p=+document.getElementById('packagePlayers').value,h=+document.getElementById('packageDuration').value;document.getElementById('packageTotal').textContent='Total: ₹'+packagePrices[c][p][h]}
 function bookPackage(){
