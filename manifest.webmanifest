@@ -1,10 +1,13 @@
+
 {
   "name": "Pixels and Plates",
   "short_name": "Pixels & Plates",
+  "id": "pixels-and-plates",
+  "description": "Book your gaming screen from home, explore popular PlayStation games, check gaming packages and send booking requests directly through WhatsApp.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0d0b13",
-  "theme_color": "#100d18",
+  "theme_color": "#ff00d8",
   "icons": [
     {
       "src": "icon-192.png",
