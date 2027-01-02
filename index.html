@@ -164,7 +164,7 @@ if(timeEl.value<openingTime||timeEl.value>'21:00'){
     '',
     'Please confirm availability.'
   ].join('\n');
-  window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(message);
+  window.location.href='https://wa.me/919369702106?text='+encodeURIComponent(message);
 }
 
 const packagePrices={
@@ -183,7 +183,7 @@ function bookPackage(){
  const [hh,mm]=timeValue.split(':').map(Number),timeText=new Date(2000,0,1,hh,mm).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
  const packageName=h===2?'Quick Play':h===3?'Gaming Blast':'Pro Gamer';
  const msg=['*PIXELS AND PLATES — GAMING PACKAGE REQUEST*','', 'Name: '+name,'Mobile: +91 '+mobile,'Package: '+packageName,'Console: '+c,'Screen: '+s,'Players: '+p,'Duration: '+h+' hours','Date: '+dateText,'Time: '+timeText,'Total: ₹'+totalPrice,'','Please confirm availability.'].join('\n');
- window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(msg);
+ window.location.href='https://wa.me/919369702106?text='+encodeURIComponent(msg);
 }
 
 
@@ -195,7 +195,7 @@ function membershipRequest(plan){
  const lines=['*PIXELS AND PLATES — MEMBERSHIP REQUEST*','', 'Membership: '+plan,'Name: '+name,'Mobile: +91 '+mobile];
  if(plan==='Premium VIP'){lines.push('Amount paid: ₹499','Validity: 30 days','Please find my payment screenshot attached. Please verify and activate my VIP membership.')}
  else {lines.push('Joining fee: Free','Please help me register as a Free Member.')}
- window.location.href='https://wa.me/918808777466?text='+encodeURIComponent(lines.join('\\n'));
+ window.location.href='https://wa.me/919369702106?text='+encodeURIComponent(lines.join('\\n'));
 }
 
 function renderBookings(){const historyEl=document.getElementById('bookingHistory');if(!historyEl)return;let a=JSON.parse(localStorage.getItem('pp_demo_bookings')||'[]');historyEl.innerHTML=a.length?a.map(x=>`${x.date} • ${x.time} • ${x.screen} • ₹${x.total}`).join('<br>'):'No demo bookings on this device yet.'}
